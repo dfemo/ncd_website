@@ -22,7 +22,7 @@ export default function EventsPage() {
           title="Gather, Worship, Serve"
           lead={<>Conventions, camps, prayer nights and outreach across the district. <Pending>Sample listings, to be replaced with the district calendar.</Pending></>}
         />
-        <ul className="grid gap-4 px-6 pb-14 sm:px-12 md:grid-cols-2">
+        <ul className="grid gap-4 pb-14 md:grid-cols-2">
           {EVENTS.map((e) => (
             <li key={e.title} className="grid grid-cols-[110px_1fr] gap-4 rounded-[1.75rem] bg-soft p-3 sm:grid-cols-[140px_1fr]">
               <div className={`grid place-items-center rounded-2xl ${e.tone} p-4 text-center text-sm text-white`}>{e.kind}</div>

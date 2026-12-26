@@ -18,7 +18,7 @@ export default function MediaPage() {
     <Page>
       <Sheet withHeader>
         <PageIntro eyebrow="Media" title="Moments Worth Sharing" lead="Photos, videos and sermons from across the district. Albums will appear here as branches upload them." />
-        <div className="grid auto-rows-[180px] gap-4 px-6 pb-14 sm:grid-cols-4 sm:px-12">
+        <div className="grid auto-rows-[180px] gap-4 pb-14 sm:grid-cols-4">
           {TILES.map((t) => (
             <figure key={t.label} className={`relative flex items-end overflow-hidden rounded-[1.5rem] ${t.tone} p-5 ${t.span}`}>
               <div className="float absolute right-4 top-4 opacity-90">{t.art}</div>

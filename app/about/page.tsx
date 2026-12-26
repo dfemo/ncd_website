@@ -19,7 +19,7 @@ export default function AboutPage() {
           title="New Covenant District Youth"
           lead="We are the youth fellowship of New Covenant District: young people in branches across Nigeria, Italy, the USA and the United Kingdom, growing together in faith, friendship and service."
         />
-        <div className="grid gap-4 px-6 pb-12 sm:px-12 md:grid-cols-3">
+        <div className="grid gap-4 pb-12 md:grid-cols-3">
           {about.children!.map((c, i) => (
             <Link key={c.href} href={c.href} className={`group relative overflow-hidden rounded-[1.75rem] ${colors[i]} p-6 text-white transition hover:-translate-y-1`}>
               <p className="text-sm text-white/80">0{i + 1}</p>
@@ -30,9 +30,9 @@ export default function AboutPage() {
           ))}
         </div>
       </Sheet>
-      <Sheet className="grid items-center gap-8 px-6 py-16 sm:px-12 md:grid-cols-2">
+      <Sheet className="grid items-center gap-8 py-12 md:grid-cols-2">
         <div>
-          <h2 className="display text-4xl">Our Purpose</h2>
+          <h2 className="display text-3xl">Our Purpose</h2>
           <p className="mt-4 text-muted">
             To raise a generation of young believers who know God, love one another across every branch, and serve their communities.
             The district youth brings branches together through shared programmes, events, mentoring and practical care for one another.

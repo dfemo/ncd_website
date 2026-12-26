@@ -20,17 +20,17 @@ export function SiteHeader({ tone = "light" }: { tone?: "light" | "dark" }) {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="relative z-30 flex items-center justify-between gap-4 px-5 py-5 sm:px-10">
+    <header className="relative z-30 flex items-center justify-between gap-4 py-5">
       <Logo light={dark} />
 
       <nav aria-label="Main" className="hidden lg:block">
-        <ul className={`flex items-center gap-1 rounded-2xl px-2 py-1.5 text-[0.9rem] ${dark ? "bg-white" : "bg-soft"}`}>
+        <ul className="flex items-center gap-1 text-sm">
           {NAV.map((item) => (
             <li key={item.href} className="group relative">
               <Link
                 href={item.href}
-                className={`flex items-center gap-1 rounded-xl px-4 py-2 transition-colors hover:bg-white hover:text-ink ${
-                  isActive(item.href) ? "bg-white font-medium text-ink shadow-sm" : "text-ink/80"
+                className={`flex items-center gap-1 px-3 py-2 transition-colors hover:text-ink ${
+                  isActive(item.href) ? "font-medium text-ink" : "text-ink/70"
                 }`}
                 aria-haspopup={item.children ? "true" : undefined}
               >
@@ -61,12 +61,12 @@ export function SiteHeader({ tone = "light" }: { tone?: "light" | "dark" }) {
       </nav>
 
       <div className="hidden items-center gap-6 lg:flex">
-        <a href={`${PORTAL_URL}/login`} className={`text-[0.9rem] ${dark ? "text-white" : "text-ink"} hover:opacity-70`}>
+        <a href={`${PORTAL_URL}/login`} className={`text-sm ${dark ? "text-white" : "text-ink"} hover:opacity-70`}>
           Log in
         </a>
         <a
           href={`${PORTAL_URL}/signup`}
-          className={`rounded-xl px-5 py-2.5 text-[0.9rem] transition hover:-translate-y-0.5 ${dark ? "bg-white text-ink" : "bg-ink text-white"}`}
+          className={`rounded-full border px-5 py-2.5 text-sm transition hover:-translate-y-0.5 ${dark ? "border-white text-white" : "border-ink text-ink hover:bg-ink hover:text-white"}`}
         >
           Join the Youth
         </a>
@@ -90,7 +90,7 @@ export function SiteHeader({ tone = "light" }: { tone?: "light" | "dark" }) {
       </button>
 
       {open && (
-        <div id="mobile-nav" className="absolute inset-x-3 top-[4.75rem] rounded-3xl border border-line bg-white p-4 shadow-2xl lg:hidden">
+        <div id="mobile-nav" className="absolute inset-x-0 top-[4.75rem] rounded-3xl border border-line bg-white p-4 shadow-2xl lg:hidden">
           <ul className="space-y-1">
             {NAV.map((item) => (
               <li key={item.href}>

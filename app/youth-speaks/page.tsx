@@ -21,13 +21,13 @@ export default function YouthSpeaksPage() {
         <Bubble className="float absolute right-[8%] top-28 hidden w-56 md:block" />
         <div className="relative max-w-2xl px-6 pb-20 pt-12 sm:px-12">
           <p className="mb-3 text-sm uppercase tracking-[0.2em] text-white/60">Youth Speaks</p>
-          <h1 className="display text-5xl sm:text-7xl">Your Voice. Your Story.</h1>
-          <p className="mt-6 text-lg text-white/75">Testimonies, reflections and honest conversations from young people in every branch.</p>
+          <h1 className="display text-4xl sm:text-5xl">Your Voice. Your Story.</h1>
+          <p className="mt-5 text-base text-white/75">Testimonies, reflections and honest conversations from young people in every branch.</p>
         </div>
       </Sheet>
       <Sheet>
         <PageIntro title="Latest Stories" lead={<Pending>Sample topics, to be replaced with published stories.</Pending>} />
-        <ul className="grid gap-4 px-6 pb-14 sm:grid-cols-2 sm:px-12">
+        <ul className="grid gap-4 pb-14 sm:grid-cols-2">
           {STORIES.map((s) => (
             <li key={s.title} className="rounded-[1.75rem] bg-soft p-3">
               <div className={`h-40 rounded-2xl ${s.tone}`} />

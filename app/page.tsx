@@ -8,42 +8,94 @@ export default function Home() {
   return (
     <Page>
       {/* Hero */}
-      <Sheet withHeader>
-        <div className="px-6 pt-10 text-center sm:pt-14">
-          <h1 className="display mx-auto max-w-4xl text-[2.6rem] sm:text-7xl">
-            Bringing Every Branch Together in Faith
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-            One home for the youth of New Covenant District — from Headquarter and Ikorodu to Italy, the USA and Manchester.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a href={`${PORTAL_URL}/signup`} className="rounded-xl bg-violet px-7 py-3.5 text-sm text-white shadow-lg shadow-violet/30 transition hover:-translate-y-0.5">
-              Join the Youth
-            </a>
-            <a href={`${PORTAL_URL}/login`} className="rounded-xl border border-line px-7 py-3.5 text-sm transition hover:bg-soft">
-              Member Log in
-            </a>
-          </div>
-        </div>
+      <Sheet withHeader className="overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#d6d7db] via-[#e9e9ec] to-[#f8f8f9]">
+        <div className="grid items-center gap-12 px-6 py-12 sm:px-12 lg:grid-cols-[1fr_1.1fr] lg:py-16">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white" aria-hidden>
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5l1.8 4.4 4.7.4-3.6 3 1.1 4.6L8 11.4 4 13.9l1.1-4.6-3.6-3 4.7-.4z" fill="currentColor" /></svg>
+              </span>
+              <p className="text-sm leading-tight">
+                <span className="block font-semibold">10 Branches · 4 Countries</span>
+                <Link href="/about/branches" className="font-medium underline underline-offset-2">Find your branch</Link>
+              </p>
+            </div>
 
-        <div className="relative mx-auto mt-16 h-[320px] max-w-5xl sm:h-[420px]">
-          <div className="absolute inset-x-[4%] top-6 h-full rotate-[-1.5deg] rounded-[2.5rem] bg-sun" />
-          <div className="absolute inset-x-[2%] top-12 h-full rotate-[-3deg] rounded-[2.5rem] bg-rose" />
-          <div className="absolute inset-x-[3%] top-16 h-full rotate-[-5deg] overflow-hidden rounded-[2.5rem] bg-violet-deep">
-            <Orb className="float absolute left-[14%] top-[8%] w-[46%] max-w-[300px] [--r:5deg]" />
-            <Heart className="float-slow absolute right-[12%] top-[6%] w-[32%] max-w-[260px] [--r:4deg]" />
-            <svg className="absolute bottom-[34%] left-[46%] w-[16%]" viewBox="0 0 100 20" aria-hidden>
-              <path d="M2 4c30 4 60 8 96 14" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.8" />
-            </svg>
+            <h1 className="display mt-8 max-w-xl text-4xl sm:text-5xl xl:text-[3.25rem]">
+              Bringing Every Branch Together in Faith
+            </h1>
+
+            <hr className="mt-8 max-w-md border-ink/15" />
+            <p className="mt-5 max-w-md text-base leading-relaxed text-ink/80">
+              One home for the youth of New Covenant District — from Headquarter and Ikorodu to Italy, the USA and Manchester.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-sm">
+              <span className="flex -space-x-2" aria-hidden>
+                <span className="h-7 w-7 rounded-full border-2 border-white bg-ember" />
+                <span className="h-7 w-7 rounded-full border-2 border-white bg-rose" />
+                <span className="h-7 w-7 rounded-full border-2 border-white bg-violet" />
+              </span>
+              <span className="whitespace-nowrap leading-tight text-ink/80">One fellowship<br />in every branch</span>
+              <span className="mx-1 text-ink/30">/</span>
+              <span className="font-medium italic">&ldquo;Shaping Every Race&rdquo;</span>
+            </div>
+            <hr className="mt-5 max-w-md border-ink/15" />
+
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <a href={`${PORTAL_URL}/signup`} className="rounded-full bg-ink px-7 py-3.5 text-sm text-white transition hover:-translate-y-0.5">
+                <span className="font-medium">Join the Youth</span> — It&rsquo;s free
+              </a>
+              <a href={`${PORTAL_URL}/login`} className="flex items-center gap-2 text-sm font-medium underline underline-offset-4">
+                Member Log in <span aria-hidden>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="relative mx-auto h-[380px] w-full max-w-[560px] sm:h-[460px]">
+            <div className="absolute inset-y-0 left-[16%] w-[60%] overflow-hidden rounded-[2rem] bg-ember">
+              <Orb className="float absolute left-[10%] top-[38%] w-[90%] [--r:5deg]" />
+              <Heart className="float-slow absolute -right-6 top-[4%] w-[55%] [--r:4deg]" />
+            </div>
+
+            <div className="absolute left-0 top-[18%] space-y-3 text-sm">
+              <p className="flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 shadow-lg shadow-black/5">
+                <span className="grid h-5 w-5 place-items-center rounded bg-ember text-[0.65rem] text-white" aria-hidden>✓</span>
+                Coming to Youth Week?
+              </p>
+              <p className="-ml-3 flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 shadow-lg shadow-black/5 sm:ml-[-1.5rem]">
+                <span className="grid h-5 w-5 place-items-center rounded bg-periwinkle text-[0.65rem] text-white" aria-hidden>✓</span>
+                Joined your branch group?
+              </p>
+            </div>
+
+            <div className="absolute right-0 top-[6%] hidden w-44 rounded-3xl sm:block border border-white/60 bg-white/55 p-4 backdrop-blur-md sm:w-44">
+              <p className="text-[0.7rem] uppercase tracking-wide text-ink/70">— Across</p>
+              <p className="mt-2 text-4xl font-medium">4</p>
+              <p className="mt-1 text-sm leading-snug text-ink/75">Countries, one district family</p>
+            </div>
+
+            <Link
+              href="/events"
+              className="absolute bottom-[6%] right-0 flex w-60 items-center gap-3 rounded-3xl border border-white/60 bg-white/55 p-3 backdrop-blur-md transition hover:-translate-y-0.5 sm:w-64"
+            >
+              <span className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-violet-deep">
+                <Cube className="w-14" />
+              </span>
+              <span>
+                <span className="block text-xs text-ink/60">Next up</span>
+                <span className="block text-base leading-tight">District Youth Week</span>
+                <span className="mt-2 inline-block rounded-full bg-white px-2.5 py-1 text-xs">See events →</span>
+              </span>
+            </Link>
           </div>
         </div>
       </Sheet>
 
       {/* What we do */}
-      <Sheet className="px-6 py-16 sm:px-12 sm:py-24">
+      <Sheet className="py-14 sm:py-20">
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="mb-3 text-sm uppercase tracking-[0.2em] text-muted">What we do</p>
-          <h2 className="display text-4xl sm:text-5xl">Connect, Serve and Grow</h2>
+          <p className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">What we do</p>
+          <h2 className="display text-3xl sm:text-4xl">Connect, Serve and Grow</h2>
         </div>
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3 md:items-start">
           <FeatureCard
@@ -73,11 +125,11 @@ export default function Home() {
       </Sheet>
 
       {/* District at a glance */}
-      <Sheet className="px-6 py-16 sm:px-12 sm:py-20">
-        <h2 className="display mx-auto mb-12 max-w-xl text-center text-4xl sm:text-5xl">One District, Many Branches</h2>
+      <Sheet className="py-10 sm:py-14">
+        <h2 className="display mx-auto mb-12 max-w-xl text-center text-3xl sm:text-4xl">One District, Many Branches</h2>
         <div className="grid gap-6 lg:grid-cols-[1fr_1.35fr]">
           <div className="rounded-[1.75rem] bg-soft p-6">
-            <h3 className="text-2xl">A Year Together</h3>
+            <h3 className="text-xl">A Year Together</h3>
             <div className="mt-5 rounded-2xl bg-white p-4">
               <div className="mb-4 flex gap-2 text-xs">
                 <span className="rounded-full bg-ink px-3 py-1 text-white">by branch</span>
@@ -105,16 +157,16 @@ export default function Home() {
           </div>
 
           <div className="rounded-[1.75rem] bg-soft p-6">
-            <h3 className="text-2xl">Where We Are</h3>
+            <h3 className="text-xl">Where We Are</h3>
             <div className="mt-6 grid gap-4 sm:grid-cols-[200px_1fr]">
               <div className="space-y-4">
                 <div className="rounded-2xl bg-sun p-4">
                   <p className="text-xs">Branches & sub-branches</p>
-                  <p className="mt-6 text-5xl">10</p>
+                  <p className="mt-5 text-4xl">10</p>
                 </div>
                 <div className="rounded-2xl bg-rose p-4 text-white">
                   <p className="text-xs">Countries</p>
-                  <p className="mt-6 text-5xl">4</p>
+                  <p className="mt-5 text-4xl">4</p>
                 </div>
               </div>
               <div>
@@ -138,10 +190,10 @@ export default function Home() {
       </Sheet>
 
       {/* Call to action */}
-      <Sheet className="p-4 sm:p-8">
-        <div className="relative grid items-center gap-8 overflow-hidden rounded-[2rem] bg-periwinkle px-6 py-14 text-white sm:px-14 md:grid-cols-2">
+      <Sheet>
+        <div className="relative grid items-center gap-8 overflow-hidden rounded-[2rem] bg-periwinkle px-6 py-12 text-white sm:px-14 md:grid-cols-2">
           <div className="relative z-10 text-center md:text-left">
-            <h2 className="display text-4xl sm:text-5xl">Reach More Youth and Grow in Faith Together.</h2>
+            <h2 className="display text-3xl sm:text-4xl">Reach More Youth and Grow in Faith Together.</h2>
             <a href={`${PORTAL_URL}/signup`} className="mt-8 inline-block rounded-xl border border-white/70 px-7 py-3 text-sm transition hover:bg-white hover:text-periwinkle">
               Create your member account
             </a>
@@ -156,15 +208,15 @@ export default function Home() {
       </Sheet>
 
       {/* Youth Speaks teaser */}
-      <Sheet tone="dark" withHeader className="min-h-[560px]">
+      <Sheet tone="dark" className="min-h-[460px]">
         <div className="grain pointer-events-none absolute inset-0 opacity-40" />
-        <Pencil className="absolute left-[38%] top-[8%] hidden h-[520px] rotate-[38deg] md:block" />
+        <Pencil className="absolute left-[38%] top-[6%] hidden h-[420px] rotate-[38deg] md:block" />
         <Bubble className="float absolute left-[8%] top-[28%] w-48 sm:w-60" />
         <Cube className="float-slow absolute bottom-10 right-[8%] w-28" />
         <Cube className="float absolute bottom-24 right-[22%] w-20" tint="#f9c6ea" />
-        <div className="relative z-10 ml-auto max-w-md px-6 pb-16 pt-24 sm:mr-12">
-          <p className="mb-3 text-sm uppercase tracking-[0.2em] text-white/60">Youth Speaks</p>
-          <h2 className="display text-4xl sm:text-5xl">Your Voice. Your Story.</h2>
+        <div className="relative z-10 ml-auto max-w-md px-6 py-20 sm:mr-12">
+          <p className="mb-3 text-xs uppercase tracking-[0.2em] text-white/60">Youth Speaks</p>
+          <h2 className="display text-3xl sm:text-4xl">Your Voice. Your Story.</h2>
           <p className="mt-4 text-white/75">Testimonies, reflections and conversations from young people across the district.</p>
           <Link href="/youth-speaks" className="mt-8 inline-block rounded-xl bg-white px-6 py-3 text-sm text-ink transition hover:-translate-y-0.5">
             Read Youth Speaks
@@ -182,11 +234,11 @@ function FeatureCard({
 }: { title: string; label: string; number: string; color: string; art: React.ReactNode; className?: string }) {
   return (
     <article className={`rounded-[1.75rem] bg-soft p-3 pt-7 transition hover:-translate-y-1 ${className}`}>
-      <h3 className="mb-14 px-4 text-lg leading-snug">{title}</h3>
+      <h3 className="mb-12 px-4 text-base leading-snug">{title}</h3>
       <div className={`relative overflow-hidden rounded-2xl ${color} p-5 text-white`}>
         {art}
         <p className="relative text-sm text-white/85">{label}</p>
-        <p className="relative mt-4 text-7xl font-light leading-none sm:text-8xl">{number}</p>
+        <p className="relative mt-4 text-6xl font-light leading-none">{number}</p>
         <span className="absolute bottom-4 right-4 text-xs" aria-hidden>→</span>
       </div>
     </article>

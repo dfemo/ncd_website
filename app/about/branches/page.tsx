@@ -51,7 +51,7 @@ export default async function BranchesPage() {
           title="Our Branches"
           lead="Find a youth fellowship near you. Every branch is part of one district family."
         />
-        <ul className="grid gap-4 px-6 pb-14 sm:grid-cols-2 sm:px-12 lg:grid-cols-3">
+        <ul className="grid gap-4 pb-14 sm:grid-cols-2 lg:grid-cols-3">
           {branches.map((b, i) => (
             <li key={b.id} className="rounded-[1.75rem] bg-soft p-3">
               <div className={`rounded-2xl p-6 ${tones[i % tones.length]}`}>

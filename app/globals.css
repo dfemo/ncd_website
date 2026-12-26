@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: var(--font-mona), "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --color-canvas: #dfe0e4;
+  --color-canvas: #ffffff;
   --color-ink: #0b0b0f;
   --color-muted: #5c5d66;
   --color-line: #ececef;
@@ -37,8 +37,8 @@ body {
 /* Large display type used across the site */
 .display {
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
 }
 
 .grain {
