@@ -1,41 +1,40 @@
 import type { Metadata } from "next";
-import { Page, PageIntro, Sheet } from "@/components/PageFrame";
-import { SiteFooter } from "@/components/SiteFooter";
+import { Motif, type MotifKind } from "@/components/Motif";
+import { Banner, Section } from "@/components/PageFrame";
 import { Pending } from "@/components/Placeholder";
 
 export const metadata: Metadata = { title: "Events" };
 
 // Sample programme types; replace with the district calendar (or feed from the API) when ready.
-const EVENTS = [
-  { kind: "District", title: "District Youth Convention", when: "Date to be announced", where: "Headquarter", tone: "bg-violet" },
-  { kind: "Retreat", title: "Youth Camp & Retreat", when: "Date to be announced", where: "Venue to be announced", tone: "bg-rose" },
-  { kind: "Online", title: "Cross-Branch Prayer Night", when: "Monthly", where: "Online — all branches", tone: "bg-ember" },
-  { kind: "Outreach", title: "Community Outreach Day", when: "Date to be announced", where: "Every branch", tone: "bg-periwinkle" },
+const EVENTS: { kind: string; title: string; when: string; where: string; tone: string; motif: MotifKind }[] = [
+  { kind: "District", title: "District Youth Convention", when: "Date to be announced", where: "Headquarter", tone: "bg-plum", motif: "people" },
+  { kind: "Retreat", title: "Youth Camp & Retreat", when: "Date to be announced", where: "Venue to be announced", tone: "bg-teal", motif: "tent" },
+  { kind: "Online", title: "Cross-Branch Prayer Night", when: "Monthly", where: "Online — all branches", tone: "bg-indigo", motif: "cross" },
+  { kind: "Outreach", title: "Community Outreach Day", when: "Date to be announced", where: "Every branch", tone: "bg-bronze", motif: "globe" },
 ];
 
 export default function EventsPage() {
   return (
-    <Page>
-      <Sheet withHeader>
-        <PageIntro
-          eyebrow="Events"
-          title="Gather, Worship, Serve"
-          lead={<>Conventions, camps, prayer nights and outreach across the district. <Pending>Sample listings, to be replaced with the district calendar.</Pending></>}
-        />
-        <ul className="grid gap-4 pb-14 md:grid-cols-2">
+    <>
+      <Banner title="Events" lead="Conventions, camps, prayer nights and outreach across the district." />
+      <Section>
+        <p className="mb-10 text-center"><Pending>Sample listings, to be replaced with the district calendar.</Pending></p>
+        <ul className="grid gap-4 md:grid-cols-2">
           {EVENTS.map((e) => (
-            <li key={e.title} className="grid grid-cols-[110px_1fr] gap-4 rounded-[1.75rem] bg-soft p-3 sm:grid-cols-[140px_1fr]">
-              <div className={`grid place-items-center rounded-2xl ${e.tone} p-4 text-center text-sm text-white`}>{e.kind}</div>
-              <div className="py-3 pr-3">
-                <h2 className="text-xl">{e.title}</h2>
-                <p className="mt-2 text-sm text-muted">{e.when}</p>
-                <p className="text-sm text-muted">{e.where}</p>
+            <li key={e.title} className="grid grid-cols-[110px_1fr] bg-soft sm:grid-cols-[180px_1fr]">
+              <div className={`relative grid min-h-44 place-items-center overflow-hidden font-display text-lg text-white sm:text-xl ${e.tone}`}>
+                <Motif kind={e.motif} className="absolute inset-0 h-full w-full opacity-20" />
+                <span className="relative">{e.kind}</span>
+              </div>
+              <div className="self-center p-5 sm:p-7">
+                <h2 className="text-2xl">{e.title}</h2>
+                <p className="mt-3">{e.when}</p>
+                <p className="text-muted">{e.where}</p>
               </div>
             </li>
           ))}
         </ul>
-      </Sheet>
-      <SiteFooter />
-    </Page>
+      </Section>
+    </>
   );
 }

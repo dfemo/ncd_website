@@ -7,7 +7,7 @@ export default function SecretaryPage() {
   return (
     <LeaderProfile
       role="The District Secretary"
-      accent="bg-rose"
+      accent="bg-teal"
       message={[
         "The District Secretary coordinates communication between branches, keeps district records and supports planning for district-wide programmes.",
         "A full biography and message from the Secretary will appear here.",

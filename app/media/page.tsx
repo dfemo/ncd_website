@@ -1,33 +1,31 @@
 import type { Metadata } from "next";
-import { Page, PageIntro, Sheet } from "@/components/PageFrame";
-import { SiteFooter } from "@/components/SiteFooter";
-import { Cube, Heart, Orb } from "@/components/Illustrations";
+import { Motif, type MotifKind } from "@/components/Motif";
+import { Banner, Section } from "@/components/PageFrame";
 
 export const metadata: Metadata = { title: "Media" };
 
-const TILES = [
-  { label: "Convention highlights", tone: "bg-violet-deep", art: <Orb className="w-40" />, span: "sm:col-span-2 sm:row-span-2" },
-  { label: "Choir & worship", tone: "bg-rose", art: <Heart className="w-24" />, span: "" },
-  { label: "Camp moments", tone: "bg-sun", art: <Cube className="w-20" />, span: "" },
-  { label: "Outreach", tone: "bg-ember", art: <Heart className="w-24" />, span: "" },
-  { label: "Sermons & talks", tone: "bg-periwinkle", art: <Cube className="w-20" tint="#f9c6ea" />, span: "" },
+const TILES: { label: string; tone: string; motif: MotifKind; span?: string }[] = [
+  { label: "Convention highlights", tone: "bg-plum", motif: "people", span: "sm:col-span-2 sm:row-span-2" },
+  { label: "Choir & worship", tone: "bg-teal", motif: "music" },
+  { label: "Camp moments", tone: "bg-bronze", motif: "tent" },
+  { label: "Outreach", tone: "bg-steel", motif: "globe" },
+  { label: "Sermons & talks", tone: "bg-wine", motif: "book" },
 ];
 
 export default function MediaPage() {
   return (
-    <Page>
-      <Sheet withHeader>
-        <PageIntro eyebrow="Media" title="Moments Worth Sharing" lead="Photos, videos and sermons from across the district. Albums will appear here as branches upload them." />
-        <div className="grid auto-rows-[180px] gap-4 pb-14 sm:grid-cols-4">
+    <>
+      <Banner title="Media" lead="Photos, videos and sermons from across the district. Albums will appear here as branches upload them." />
+      <Section>
+        <div className="grid auto-rows-[210px] sm:grid-cols-2 lg:grid-cols-4">
           {TILES.map((t) => (
-            <figure key={t.label} className={`relative flex items-end overflow-hidden rounded-[1.5rem] ${t.tone} p-5 ${t.span}`}>
-              <div className="float absolute right-4 top-4 opacity-90">{t.art}</div>
-              <figcaption className="relative rounded-full bg-white/90 px-3 py-1 text-sm text-ink">{t.label}</figcaption>
+            <figure key={t.label} className={`relative flex items-end overflow-hidden p-6 text-white ${t.tone} ${t.span ?? ""}`}>
+              <Motif kind={t.motif} className="absolute inset-0 h-full w-full opacity-25" />
+              <figcaption className="relative font-display text-2xl">{t.label}</figcaption>
             </figure>
           ))}
         </div>
-      </Sheet>
-      <SiteFooter />
-    </Page>
+      </Section>
+    </>
   );
 }

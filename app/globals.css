@@ -1,59 +1,73 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-mona), "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-open-sans), "Open Sans", Arial, sans-serif;
+  --font-display: var(--font-cabin), Cabin, Arial, sans-serif;
 
   --color-canvas: #ffffff;
-  --color-ink: #0b0b0f;
-  --color-muted: #5c5d66;
-  --color-line: #ececef;
-  --color-soft: #f6f6f7;
+  --color-ink: #2f2a2b;
+  --color-muted: #5f595b;
+  --color-line: #e4ddd4;
+  --color-soft: #f8f5ef;
 
-  --color-violet: #6b3cf5;
-  --color-violet-deep: #4320b5;
-  --color-violet-night: #2b1477;
-  --color-periwinkle: #7d88e8;
-  --color-rose: #e477ab;
-  --color-sun: #f3cf4f;
-  --color-ember: #e8894a;
+  /* Taken from the crest */
+  --color-wine: #7a1730;
+  --color-wine-deep: #54101f;
+  --color-gold: #d9a441;
+
+  /* Tiles: all dark enough for white text */
+  --color-plum: #7b5a94;
+  --color-teal: #37797a;
+  --color-steel: #4f6a9a;
+  --color-indigo: #3a3268;
+  --color-bronze: #8d5f24;
+
+  /* Footer */
+  --color-sage: #d8e1d5;
+  --color-navy: #17395c;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
 }
 
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 ::selection {
-  background: var(--color-sun);
+  background: var(--color-gold);
   color: var(--color-ink);
 }
 
-/* Large display type used across the site */
-.display {
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
 }
 
-.grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
-  background-size: 6px 6px;
+/* Wine and gold wash behind the header and page titles */
+.wash {
+  background:
+    radial-gradient(48% 95% at 92% 35%, #96682a 0%, transparent 100%),
+    radial-gradient(42% 80% at 28% 0%, #8f5a2a 0%, transparent 100%),
+    linear-gradient(100deg, var(--color-wine) 0%, var(--color-wine-deep) 45%, var(--color-wine) 100%);
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+/* Rays from the crest, fading out from the centre */
+.rays {
+  background: repeating-conic-gradient(from 0deg at 50% 62%, rgb(255 226 160 / 0.13) 0deg 5deg, transparent 5deg 15deg);
+  mask-image: radial-gradient(circle at 50% 62%, #000 0%, transparent 62%);
 }
-.float { animation: float 6s ease-in-out infinite; }
-.float-slow { animation: float 9s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .float, .float-slow { animation: none; }
-  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
 }

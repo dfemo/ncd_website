@@ -1,45 +1,39 @@
 import type { Metadata } from "next";
-import { Page, PageIntro, Sheet } from "@/components/PageFrame";
-import { SiteFooter } from "@/components/SiteFooter";
-import { Bubble } from "@/components/Illustrations";
+import { Motif, type MotifKind } from "@/components/Motif";
+import { Banner, Section } from "@/components/PageFrame";
 import { Pending } from "@/components/Placeholder";
+import { RuledHeading } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Youth Speaks" };
 
-const STORIES = [
-  { topic: "Faith", title: "Finding my place in the fellowship", tone: "bg-violet" },
-  { topic: "Career", title: "Faith at work: lessons from my first job", tone: "bg-ember" },
-  { topic: "Diaspora", title: "Staying connected from abroad", tone: "bg-rose" },
-  { topic: "Service", title: "What outreach taught me about love", tone: "bg-periwinkle" },
+const STORIES: { topic: string; title: string; tone: string; motif: MotifKind }[] = [
+  { topic: "Faith", title: "Finding my place in the fellowship", tone: "bg-plum", motif: "cross" },
+  { topic: "Career", title: "Faith at work: lessons from my first job", tone: "bg-teal", motif: "book" },
+  { topic: "Diaspora", title: "Staying connected from abroad", tone: "bg-steel", motif: "globe" },
+  { topic: "Service", title: "What outreach taught me about love", tone: "bg-bronze", motif: "leaves" },
 ];
 
 export default function YouthSpeaksPage() {
   return (
-    <Page>
-      <Sheet withHeader tone="dark">
-        <div className="grain pointer-events-none absolute inset-0 opacity-40" />
-        <Bubble className="float absolute right-[8%] top-28 hidden w-56 md:block" />
-        <div className="relative max-w-2xl px-6 pb-20 pt-12 sm:px-12">
-          <p className="mb-3 text-sm uppercase tracking-[0.2em] text-white/60">Youth Speaks</p>
-          <h1 className="display text-4xl sm:text-5xl">Your Voice. Your Story.</h1>
-          <p className="mt-5 text-base text-white/75">Testimonies, reflections and honest conversations from young people in every branch.</p>
-        </div>
-      </Sheet>
-      <Sheet>
-        <PageIntro title="Latest Stories" lead={<Pending>Sample topics, to be replaced with published stories.</Pending>} />
-        <ul className="grid gap-4 pb-14 sm:grid-cols-2">
+    <>
+      <Banner title="Youth Speaks" lead="Testimonies, reflections and honest conversations from young people in every branch." />
+      <Section>
+        <RuledHeading center>Latest stories</RuledHeading>
+        <p className="mb-10 mt-7 text-center"><Pending>Sample topics, to be replaced with published stories.</Pending></p>
+        <ul className="grid gap-4 sm:grid-cols-2">
           {STORIES.map((s) => (
-            <li key={s.title} className="rounded-[1.75rem] bg-soft p-3">
-              <div className={`h-40 rounded-2xl ${s.tone}`} />
-              <div className="p-4">
-                <p className="text-xs uppercase tracking-[0.15em] text-muted">{s.topic}</p>
-                <h2 className="mt-2 text-xl">{s.title}</h2>
+            <li key={s.title} className="bg-soft">
+              <div className={`h-48 overflow-hidden text-white ${s.tone}`}>
+                <Motif kind={s.motif} className="h-full w-full opacity-40" />
+              </div>
+              <div className="p-7">
+                <p className="text-wine">{s.topic}</p>
+                <h3 className="mt-1 text-2xl">{s.title}</h3>
               </div>
             </li>
           ))}
         </ul>
-      </Sheet>
-      <SiteFooter />
-    </Page>
+      </Section>
+    </>
   );
 }

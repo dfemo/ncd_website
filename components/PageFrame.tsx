@@ -1,55 +1,35 @@
-import { Suspense } from "react";
-import { SiteHeader } from "./SiteHeader";
-import { Logo } from "./Logo";
-
 /**
- * A page section. Light sections sit straight on the white page (no card, no
- * extra background layer); dark sections are a single rounded colour panel.
- * `withHeader` renders the site header above the section, on the page itself.
+ * Full-width wash with a wavy lower edge. It slides up behind the site header,
+ * so every page must start with one.
  */
-export function Sheet({
+export function Banner({
+  title,
+  lead,
   children,
-  className = "",
-  tone = "light",
-  withHeader = false,
 }: {
-  children: React.ReactNode;
-  className?: string;
-  tone?: "light" | "dark";
-  withHeader?: boolean;
+  title?: React.ReactNode;
+  lead?: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
-    <>
-      {withHeader && (
-        <Suspense
-          fallback={
-            <div className="flex items-center justify-between py-5">
-              <Logo />
-            </div>
-          }
-        >
-          <SiteHeader />
-        </Suspense>
-      )}
-      <section
-        className={`relative ${tone === "dark" ? "overflow-hidden rounded-[2rem] bg-violet-deep text-white" : ""} ${className}`}
-      >
-        {children}
-      </section>
-    </>
-  );
-}
-
-export function Page({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-4 pb-6 sm:px-8">{children}</main>;
-}
-
-export function PageIntro({ eyebrow, title, lead }: { eyebrow?: string; title: React.ReactNode; lead?: React.ReactNode }) {
-  return (
-    <div className="mx-auto max-w-3xl px-2 pb-12 pt-8 text-center sm:pt-12">
-      {eyebrow && <p className="mb-3 text-xs uppercase tracking-[0.2em] text-muted">{eyebrow}</p>}
-      <h1 className="display text-3xl sm:text-5xl">{title}</h1>
-      {lead && <p className="mx-auto mt-5 max-w-2xl text-base text-muted">{lead}</p>}
+    <div className="relative -mt-32 overflow-hidden pt-32 text-white">
+      {/* Stops short of the edge so no sliver of colour shows below the wave */}
+      <div aria-hidden className="wash absolute inset-x-0 bottom-1 top-0"><div className="rays h-full" /></div>
+      <div className="relative mx-auto max-w-3xl px-6 pb-28 pt-9 text-center sm:pb-36">
+        {children ?? (
+          <>
+            <h1 className="text-4xl sm:text-5xl">{title}</h1>
+            {lead && <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-white/90">{lead}</p>}
+          </>
+        )}
+      </div>
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden className="absolute inset-x-0 bottom-0 h-20 w-full text-white sm:h-28">
+        <path fill="currentColor" d="M0 22C90 4 150 58 250 62S390 40 470 78s120 20 200 44 130-24 210-42 130 22 230 12 130-60 210-52 70-26 120-22v122H0z" />
+      </svg>
     </div>
   );
+}
+
+export function Section({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <section className={`mx-auto w-full max-w-[1240px] px-4 py-10 sm:px-8 sm:py-14 ${className}`}>{children}</section>;
 }
